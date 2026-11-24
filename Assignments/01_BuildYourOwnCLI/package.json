@@ -1,0 +1,17 @@
+{
+  "name": "01_buildyourowncli",
+  "version": "1.0.0",
+  "description": "A synchronous client build",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "chalk": "^6.0.1",
+    "inquirer": "^14.3.1",
+    "uuid": "^14.0.3"
+  }
+}
