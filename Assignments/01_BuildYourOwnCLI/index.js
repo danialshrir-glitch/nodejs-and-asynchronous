@@ -11,9 +11,40 @@ const AvailableActions = Object.freeze({
     MarkAsNotDone: "Mark a task as not done",
     Exit: "Close application",
 });
+const TaskRequiredDetails = Object.freeze({
+    Title: "title",
+    Description: "description",
+});
 
 export const chooseAction = (action) => {
     switch (action) {
+        case AvailableActions.CreateTask:
+            inquirer
+                .prompt([
+                    {
+                        type: "input",
+                        message: "Enter the title of the task:",
+                        name: TaskRequiredDetails.Title,
+                    },
+                    {
+                        type: "input",
+                        message: "Enter a description for the task:",
+                        name: TaskRequiredDetails.Description,
+                    },
+                ])
+                .then((taskDetails) => {
+                    console.log(taskDetails);
+                    main();
+                })
+                .catch((error) => {
+                    if (error.isTtyError) {
+                        console.error(`Couldn't render in current environment: ${error}`);
+                    } else {
+                        console.error(`Error on prompt: ${error}`);
+                    }
+                    main();
+                });
+            break;
         case AvailableActions.Exit:
             console.log("Bye...");
             break;
