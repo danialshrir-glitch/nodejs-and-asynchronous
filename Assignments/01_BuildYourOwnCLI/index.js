@@ -1,5 +1,6 @@
 import inquirer from "inquirer";
 import { createTask, getTasks, getTask, updateTask, deleteTask, markTaskAsDone, markTaskAsNotDone } from "./todo.js";
+import { checkDetails } from "./utils.js";
 
 const AvailableActions = Object.freeze({
     CreateTask: "Create a new task",
@@ -33,7 +34,8 @@ export const chooseAction = (action) => {
                     },
                 ])
                 .then((taskDetails) => {
-                    console.log(taskDetails);
+                    const { title, description } = taskDetails;
+                    console.log(checkDetails(title, description));
                     main();
                 })
                 .catch((error) => {
