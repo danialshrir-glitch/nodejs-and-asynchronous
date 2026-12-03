@@ -1,6 +1,6 @@
 import inquirer from "inquirer";
 import { createTask, getTasks, getTask, updateTask, deleteTask, markTaskAsDone, markTaskAsNotDone } from "./todo.js";
-import { checkDetails } from "./utils.js";
+import { checkDetails, getTasksIds } from "./utils.js";
 
 const AvailableActions = Object.freeze({
     CreateTask: "Create a new task",
@@ -15,6 +15,12 @@ const AvailableActions = Object.freeze({
 const TaskRequiredDetails = Object.freeze({
     Title: "title",
     Description: "description",
+});
+const AllInquirerNames = Object.freeze({
+    Action: "action",
+    Title: "title",
+    Description: "description",
+    TaskID: "taskId",
 });
 
 export const chooseAction = (action) => {
@@ -40,8 +46,43 @@ export const chooseAction = (action) => {
                         createTask(title, description);
                         console.log("Task was created!");
                     } else {
-                        console.log("Title or description of the task are invalid. Try again.")
+                        console.log("Title or description of the task are invalid. Try again.");
                     }
+                    main();
+                })
+                .catch((error) => {
+                    if (error.isTtyError) {
+                        console.error(`Couldn't render in current environment: ${error}`);
+                    } else {
+                        console.error(`Error on prompt: ${error}`);
+                    }
+
+                    main();
+                });
+            break;
+        case AvailableActions.ViewAllTasks:
+            console.log(`All available tasks: ${getTasks()}`);
+
+            main();
+            break;
+        case AvailableActions.ViewSpecificTask:
+            const allTaskIds = getTasksIds();
+
+            inquirer
+                .prompt([
+                    {
+                        type: "rawlist",
+                        message: "Select ID of requested task:",
+                        name: AllInquirerNames.TaskID,
+                        choices: allTaskIds,
+                    },
+                ])
+                .then((taskId) => {
+                    const chosenId = taskId[AllInquirerNames.TaskID];
+
+                    const chosenTask = getTask(chosenId);
+
+                    console.log(`Chosen task: ${chooseAction}`);
 
                     main();
                 })
@@ -51,12 +92,9 @@ export const chooseAction = (action) => {
                     } else {
                         console.error(`Error on prompt: ${error}`);
                     }
+
                     main();
                 });
-            break;
-        case AvailableActions.ViewAllTasks:
-            console.log(`All available tasks: ${getTasks()}`);
-            main();
             break;
         case AvailableActions.Exit:
             console.log("Bye...");
@@ -73,7 +111,7 @@ export const main = () => {
             {
                 type: "rawlist",
                 message: "Choose the action you would like to choose:",
-                name: "action",
+                name: AllInquirerNames.Action,
                 choices: Object.keys(AvailableActions).map((i) => AvailableActions[i]),
             },
         ])

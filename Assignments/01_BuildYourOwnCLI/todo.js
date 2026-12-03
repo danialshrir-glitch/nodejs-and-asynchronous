@@ -21,12 +21,13 @@ const createTask = (title, description) => {
 };
 
 const getTasks = () => {
-    // Retrieves an array of all tasks.
     return loadTasks();
 };
 
 const getTask = (id) => {
-    // Fetches a specific task using its ID.
+    const allTasks = JSON.parse(getTasks());
+
+    return allTasks.find((task) => String(task.id) === String(id));
 };
 
 const updateTask = (id, title, description) => {
