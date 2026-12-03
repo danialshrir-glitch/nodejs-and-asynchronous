@@ -31,7 +31,19 @@ const getTask = (id) => {
 };
 
 const updateTask = (id, title, description) => {
-    // Modifies title and description of a specified task.
+    const allTasks = JSON.parse(getTasks());
+    console.log(allTasks);
+
+    const allTasksUpdated = allTasks.map((curTask) => {
+        if (String(curTask.id) === String(id)) {
+            curTask.title = title;
+            curTask.description = description;
+        }
+
+        return curTask;
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
 const deleteTask = (id) => {

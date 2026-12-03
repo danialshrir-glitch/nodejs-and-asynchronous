@@ -2,6 +2,10 @@ import inquirer from "inquirer";
 import { createTask, getTasks, getTask, updateTask, deleteTask, markTaskAsDone, markTaskAsNotDone } from "./todo.js";
 import { checkDetails, getTasksIds } from "./utils.js";
 
+const PromptTypes = Object.freeze({
+    Rawlist: "rawlist",
+    Input: "input",
+});
 const AvailableActions = Object.freeze({
     CreateTask: "Create a new task",
     ViewAllTasks: "View all tasks",
@@ -24,17 +28,19 @@ const AllInquirerNames = Object.freeze({
 });
 
 export const chooseAction = (action) => {
+    const allTaskIds = getTasksIds();
+
     switch (action) {
         case AvailableActions.CreateTask:
             inquirer
                 .prompt([
                     {
-                        type: "input",
+                        type: PromptTypes.Input,
                         message: "Enter the title of the task:",
                         name: TaskRequiredDetails.Title,
                     },
                     {
-                        type: "input",
+                        type: PromptTypes.Input,
                         message: "Enter a description for the task:",
                         name: TaskRequiredDetails.Description,
                     },
@@ -48,6 +54,7 @@ export const chooseAction = (action) => {
                     } else {
                         console.log("Title or description of the task are invalid. Try again.");
                     }
+
                     main();
                 })
                 .catch((error) => {
@@ -61,17 +68,17 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.ViewAllTasks:
-            console.log(`All available tasks: ${getTasks()}`);
+            const allTasks = getTasks();
+
+            console.log(`All available tasks: ${allTasks}`);
 
             main();
             break;
         case AvailableActions.ViewSpecificTask:
-            const allTaskIds = getTasksIds();
-
             inquirer
                 .prompt([
                     {
-                        type: "rawlist",
+                        type: PromptTypes.Rawlist,
                         message: "Select ID of requested task:",
                         name: AllInquirerNames.TaskID,
                         choices: allTaskIds,
@@ -83,6 +90,44 @@ export const chooseAction = (action) => {
                     const chosenTask = getTask(chosenId);
 
                     console.log(`Chosen task: ${chosenTask}`);
+
+                    main();
+                })
+                .catch((error) => {
+                    if (error.isTtyError) {
+                        console.error(`Couldn't render in current environment: ${error}`);
+                    } else {
+                        console.error(`Error on prompt: ${error}`);
+                    }
+
+                    main();
+                });
+            break;
+        case AvailableActions.UpdateTask:
+            inquirer
+                .prompt([
+                    {
+                        type: PromptTypes.Rawlist,
+                        message: "Select the task ID of the task you want to update.",
+                        name: AllInquirerNames.TaskID,
+                        choices: allTaskIds,
+                    },
+                    {
+                        type: PromptTypes.Input,
+                        message: "Enter a new title for the task:",
+                        name: AllInquirerNames.Title,
+                    },
+                    {
+                        type: PromptTypes.Input,
+                        message: "Enter a new description for the task:",
+                        name: AllInquirerNames.Description,
+                    },
+                ])
+                .then((taskData) => {
+                    const { taskId, title, description } = taskData;
+                    
+                    updateTask(taskId, title, description);
+                    console.log("Task was updated successfully!");
 
                     main();
                 })
@@ -109,7 +154,7 @@ export const main = () => {
     inquirer
         .prompt([
             {
-                type: "rawlist",
+                type: PromptTypes.Rawlist,
                 message: "Choose the action you would like to choose:",
                 name: AllInquirerNames.Action,
                 choices: Object.keys(AvailableActions).map((i) => AvailableActions[i]),
