@@ -1,6 +1,7 @@
 import inquirer from "inquirer";
-import { createTask, getTasks, getTask, updateTask, deleteTask, markTaskAsDone, markTaskAsNotDone } from "./todo.js";
-import { checkDetails, getTasksIds } from "./utils.js";
+import { Statuses, createTask, getTasks, getTask, updateTask, deleteTask, markTaskAsDone, markTaskAsNotDone } from "./todo.js";
+import { alreadyMarkedWithStatus, checkDetails, getTasksIds } from "./utils.js";
+
 
 const PromptTypes = Object.freeze({
     Rawlist: "rawlist",
@@ -168,6 +169,39 @@ export const chooseAction = (action) => {
 
                     main();
                 });
+            break;
+        case AvailableActions.MarkAsDone:
+            inquirer
+                .prompt([
+                    {
+                        type: PromptTypes.Rawlist,
+                        message: "Choose the task to mark as done:",
+                        name: AllInquirerNames.TaskID,
+                        choices: allTaskIds,
+                    },
+                ])
+                .then((taskId) => {
+                    const chosenId = taskId[AllInquirerNames.TaskID];
+
+                    if (alreadyMarkedWithStatus(chosenId, Statuses.Done)) {
+                        console.log("Task was already marked as done.");
+                    } else {
+                        markTaskAsDone(chosenId);
+                        console.log("Marked chosen task as done successfully!");
+                    }
+
+                    main();
+                }).
+                catch((error) => {
+                    if (error.isTtyError) {
+                        console.error(`Couldn't render in current environment: ${error}`);
+                    } else {
+                        console.error(`Error on prompt: ${error}`);
+                    }
+
+                    main();
+                });
+            break;
         case AvailableActions.Exit:
             console.log("Bye...");
             break;

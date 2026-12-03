@@ -1,4 +1,4 @@
-import { getTasks } from "./todo.js";
+import { getTasks, getTask } from "./todo.js";
 
 const checkDetails = (title, description) => {
     const validTitleChars = /^[a-zA-Z\s]/;
@@ -19,4 +19,12 @@ const getTasksIds = () => {
     return taskIds;
 };
 
-export { checkDetails, getTasksIds };
+const alreadyMarkedWithStatus = (id, stat) => {
+    const curTask = JSON.parse(getTask(id));
+
+    const taskStat = curTask.status;
+
+    return taskStat === stat;
+};
+
+export { checkDetails, getTasksIds, alreadyMarkedWithStatus };
