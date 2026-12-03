@@ -4,7 +4,7 @@ import { checkDetails } from "./utils.js";
 
 const AvailableActions = Object.freeze({
     CreateTask: "Create a new task",
-    ViewTasks: "View all tasks",
+    ViewAllTasks: "View all tasks",
     ViewSpecificTask: "View a specific task",
     UpdateTask: "Update a task",
     DeleteTask: "Delete a task",
@@ -53,6 +53,10 @@ export const chooseAction = (action) => {
                     }
                     main();
                 });
+            break;
+        case AvailableActions.ViewAllTasks:
+            console.log(`All available tasks: ${getTasks()}`);
+            main();
             break;
         case AvailableActions.Exit:
             console.log("Bye...");

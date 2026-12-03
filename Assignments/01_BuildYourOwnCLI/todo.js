@@ -14,7 +14,7 @@ const createTask = (title, description) => {
         status: Statuses.NotDone,
     };
 
-    const allTasks = getTasks();
+    const allTasks = JSON.parse(getTasks());
     allTasks.push(task);
 
     saveTasks(allTasks);

@@ -8,15 +8,14 @@ const saveTasks = (tasks) => {
     const tasksData = JSON.stringify(tasks);
 
     fs.writeFileSync(tasksFileName, tasksData, ENCODING_TYPE);
-    console.log("Appended data to flie uccessfully.");
 };
 
 const loadTasks = () => {
     const tasksJsonFile = "./tasks.json";
 
     try {
-        const data = fs.readFileSync(tasksJsonFile, ENCODING_TYPE);
-        return JSON.parse(data);
+        const data = String(fs.readFileSync(tasksJsonFile, ENCODING_TYPE));
+        return data;
     } catch (err) {
         return [];
     }
