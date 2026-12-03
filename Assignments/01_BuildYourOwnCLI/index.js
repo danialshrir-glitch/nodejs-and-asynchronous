@@ -35,7 +35,14 @@ export const chooseAction = (action) => {
                 ])
                 .then((taskDetails) => {
                     const { title, description } = taskDetails;
-                    console.log(checkDetails(title, description));
+
+                    if (checkDetails(title, description)) {
+                        createTask(title, description);
+                        console.log("Task was created!");
+                    } else {
+                        console.log("Title or description of the task are invalid. Try again.")
+                    }
+
                     main();
                 })
                 .catch((error) => {

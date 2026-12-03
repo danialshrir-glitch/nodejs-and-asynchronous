@@ -1,9 +1,28 @@
+import { v4 as uuidv4 } from "uuid";
+import { saveTasks, loadTasks } from "./storage.js";
+
+const Statuses = Object.freeze({
+    Done: "done",
+    NotDone: "not done",
+});
+
 const createTask = (title, description) => {
-    // Generates a new task with provided title and description.
+    const task = {
+        id: uuidv4(),
+        title: title,
+        description: description,
+        status: Statuses.NotDone,
+    };
+
+    const allTasks = getTasks();
+    allTasks.push(task);
+
+    saveTasks(allTasks);
 };
 
 const getTasks = () => {
     // Retrieves an array of all tasks.
+    return loadTasks();
 };
 
 const getTask = (id) => {
