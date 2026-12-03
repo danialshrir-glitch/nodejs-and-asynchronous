@@ -32,7 +32,6 @@ const getTask = (id) => {
 
 const updateTask = (id, title, description) => {
     const allTasks = JSON.parse(getTasks());
-    console.log(allTasks);
 
     const allTasksUpdated = allTasks.map((curTask) => {
         if (String(curTask.id) === String(id)) {
@@ -47,7 +46,13 @@ const updateTask = (id, title, description) => {
 };
 
 const deleteTask = (id) => {
-    // Removes the identified task.
+    const allTasks = JSON.parse(getTasks());
+
+    const allTasksUpdated = allTasks.filter((curTask) => {
+        return String(curTask.id) !== String(id);
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
 const markTaskAsDone = (id) => {

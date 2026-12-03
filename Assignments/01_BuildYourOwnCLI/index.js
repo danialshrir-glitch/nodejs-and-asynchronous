@@ -125,7 +125,7 @@ export const chooseAction = (action) => {
                 ])
                 .then((taskData) => {
                     const { taskId, title, description } = taskData;
-                    
+
                     updateTask(taskId, title, description);
                     console.log("Task was updated successfully!");
 
@@ -141,6 +141,33 @@ export const chooseAction = (action) => {
                     main();
                 });
             break;
+        case AvailableActions.DeleteTask:
+            inquirer
+                .prompt([
+                    {
+                        type: PromptTypes.Rawlist,
+                        message: "Delect ID of task you want to delete:",
+                        name: AllInquirerNames.TaskID,
+                        choices: allTaskIds,
+                    },
+                ])
+                .then((taskId) => {
+                    const chosenId = taskId[AllInquirerNames.TaskID];
+
+                    deleteTask(chosenId);
+                    console.log("Task was deleted successfully!");
+
+                    main();
+                })
+                .catch((error) => {
+                    if (error.isTtyError) {
+                        console.error(`Couldn't render in current environment: ${error}`);
+                    } else {
+                        console.error(`Error on prompt: ${error}`);
+                    }
+
+                    main();
+                });
         case AvailableActions.Exit:
             console.log("Bye...");
             break;
