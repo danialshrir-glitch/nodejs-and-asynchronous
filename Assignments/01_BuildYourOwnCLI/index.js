@@ -1,7 +1,15 @@
 import inquirer from "inquirer";
-import { Statuses, createTask, getTasks, getTask, updateTask, deleteTask, markTaskAsDone, markTaskAsNotDone } from "./todo.js";
-import { alreadyMarkedWithStatus, checkDetails, getTasksIds } from "./utils.js";
-
+import {
+    Statuses,
+    createTask,
+    getTasks,
+    getTask,
+    updateTask,
+    deleteTask,
+    markTaskAsDone,
+    markTaskAsNotDone,
+} from "./todo.js";
+import { checkDetails, alreadyMarkedWithStatus, getTasksIds } from "./utils.js";
 
 const PromptTypes = Object.freeze({
     Rawlist: "rawlist",
@@ -127,8 +135,12 @@ export const chooseAction = (action) => {
                 .then((taskData) => {
                     const { taskId, title, description } = taskData;
 
-                    updateTask(taskId, title, description);
-                    console.log("Task was updated successfully!");
+                    if (checkDetails(title, description)) {
+                        updateTask(taskId, title, description);
+                        console.log("Task was updated successfully!");
+                    } else {
+                        console.log("Title or description of the task are invalid. Try again.");
+                    }
 
                     main();
                 })
@@ -191,8 +203,8 @@ export const chooseAction = (action) => {
                     }
 
                     main();
-                }).
-                catch((error) => {
+                })
+                .catch((error) => {
                     if (error.isTtyError) {
                         console.error(`Couldn't render in current environment: ${error}`);
                     } else {
