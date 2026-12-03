@@ -27,7 +27,7 @@ const getTasks = () => {
 const getTask = (id) => {
     const allTasks = JSON.parse(getTasks());
 
-    return allTasks.find((task) => String(task.id) === String(id));
+    return JSON.stringify(allTasks.find((task) => String(task.id) === String(id)));
 };
 
 const updateTask = (id, title, description) => {

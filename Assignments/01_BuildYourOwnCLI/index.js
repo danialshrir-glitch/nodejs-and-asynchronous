@@ -82,7 +82,7 @@ export const chooseAction = (action) => {
 
                     const chosenTask = getTask(chosenId);
 
-                    console.log(`Chosen task: ${chooseAction}`);
+                    console.log(`Chosen task: ${chosenTask}`);
 
                     main();
                 })
