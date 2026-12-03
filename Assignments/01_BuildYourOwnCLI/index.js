@@ -214,6 +214,28 @@ export const chooseAction = (action) => {
                     main();
                 });
             break;
+        case AvailableActions.MarkAsNotDone:
+            inquirer
+                .prompt([
+                    {
+                        type: PromptTypes.Rawlist,
+                        message: "Choose the task to mark as undone:",
+                        name: AllInquirerNames.TaskID,
+                        choices: allTaskIds,
+                    },
+                ])
+                .then((taskId) => {
+                    const chosenId = taskId[AllInquirerNames.TaskID];
+
+                    if (alreadyMarkedWithStatus(chosenId, Statuses.NotDone)) {
+                        console.log("Task was already marked as undone.");
+                    } else {
+                        markTaskAsNotDone(chosenId);
+                        console.log("Marked chosen task as undone successfully!");
+                    }
+
+                    main();
+                });
         case AvailableActions.Exit:
             console.log("Bye...");
             break;

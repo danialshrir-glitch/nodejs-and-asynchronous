@@ -71,7 +71,17 @@ const markTaskAsDone = (id) => {
 };
 
 const markTaskAsNotDone = (id) => {
-    // Reverts a task's status to not done.
+    const allTasks = JSON.parse(getTasks());
+
+    const allTasksUpdated = allTasks.map((curTask) => {
+        if (String(curTask.id) === String(id)) {
+            curTask.status = Statuses.NotDone;
+        }
+
+        return curTask;
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
 export { Statuses, createTask, deleteTask, getTask, getTasks, markTaskAsDone, markTaskAsNotDone, updateTask };
