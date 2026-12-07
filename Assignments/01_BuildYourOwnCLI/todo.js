@@ -1,6 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
 import { saveTasks, loadTasks } from "./storage.js";
-import { alreadyMarkedWithStatus } from "./utils.js";
 
 const Statuses = Object.freeze({
     Done: "done",
@@ -84,4 +83,35 @@ const markTaskAsNotDone = (id) => {
     saveTasks(allTasksUpdated);
 };
 
-export { Statuses, createTask, deleteTask, getTask, getTasks, markTaskAsDone, markTaskAsNotDone, updateTask };
+const getAllDoneTasks = () => {
+    const allTasks = JSON.parse(getTasks());
+
+    return JSON.stringify(
+        allTasks.filter((curTask) => {
+            return curTask.status === Statuses.Done;
+        })
+    );
+};
+
+const getAllNotDoneTasks = () => {
+    const allTasks = JSON.parse(getTasks());
+
+    return JSON.stringify(
+        allTasks.filter((curTask) => {
+            return curTask.status === Statuses.NotDone;
+        })
+    );
+};
+
+export {
+    Statuses,
+    createTask,
+    getTasks,
+    getTask,
+    updateTask,
+    deleteTask,
+    markTaskAsDone,
+    markTaskAsNotDone,
+    getAllDoneTasks,
+    getAllNotDoneTasks,
+};

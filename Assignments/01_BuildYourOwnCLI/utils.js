@@ -1,4 +1,12 @@
+import chalk from "chalk";
 import { getTasks, getTask } from "./todo.js";
+
+const SuccessStates = Object.freeze({
+    Success: "success",
+    Failure: "failure",
+    Error: "error",
+    Default: "",
+});
 
 const checkDetails = (title, description) => {
     const validTitleChars = /^[a-zA-Z\s]/;
@@ -27,4 +35,20 @@ const alreadyMarkedWithStatus = (id, stat) => {
     return taskStat === stat;
 };
 
-export { checkDetails, getTasksIds, alreadyMarkedWithStatus };
+const printLog = (state, msg) => {
+    switch (state) {
+        case SuccessStates.Success:
+            console.log(chalk.greenBright(msg));
+            break;
+        case SuccessStates.Failure:
+            console.log(chalk.redBright(msg));
+            break;
+        case SuccessStates.Error:
+            console.error(chalk.bgRedBright(msg));
+            break;
+        default:
+            console.log(chalk.bold(msg));
+    }
+};
+
+export { SuccessStates, checkDetails, getTasksIds, alreadyMarkedWithStatus, printLog };

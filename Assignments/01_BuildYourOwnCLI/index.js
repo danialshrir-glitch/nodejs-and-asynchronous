@@ -8,8 +8,12 @@ import {
     deleteTask,
     markTaskAsDone,
     markTaskAsNotDone,
+    getAllDoneTasks,
+    getAllNotDoneTasks,
 } from "./todo.js";
-import { checkDetails, alreadyMarkedWithStatus, getTasksIds } from "./utils.js";
+import { SuccessStates, checkDetails, alreadyMarkedWithStatus, getTasksIds, printLog } from "./utils.js";
+
+const EMPTY_ARRAY_STR_LENGTH = 2;
 
 const PromptTypes = Object.freeze({
     Rawlist: "rawlist",
@@ -23,6 +27,8 @@ const AvailableActions = Object.freeze({
     DeleteTask: "Delete a task",
     MarkAsDone: "Mark a task as done",
     MarkAsNotDone: "Mark a task as not done",
+    ShowAllDone: "Show all tasks that are done",
+    ShowAllNotDone: "Show all tasks that aren't done",
     Exit: "Close application",
 });
 const TaskRequiredDetails = Object.freeze({
@@ -38,6 +44,7 @@ const AllInquirerNames = Object.freeze({
 
 export const chooseAction = (action) => {
     const allTaskIds = getTasksIds();
+    const allTasks = getTasks();
 
     switch (action) {
         case AvailableActions.CreateTask:
@@ -59,27 +66,36 @@ export const chooseAction = (action) => {
 
                     if (checkDetails(title, description)) {
                         createTask(title, description);
-                        console.log("Task was created!");
+
+                        const state = SuccessStates.Success;
+                        const msg = "Task was created!";
+
+                        printLog(state, msg);
                     } else {
-                        console.log("Title or description of the task are invalid. Try again.");
+                        const state = SuccessStates.Failure;
+                        const msg = "Title or description of the task are invalid. Try again.";
+
+                        printLog(state, msg);
                     }
 
                     main();
                 })
                 .catch((error) => {
-                    if (error.isTtyError) {
-                        console.error(`Couldn't render in current environment: ${error}`);
-                    } else {
-                        console.error(`Error on prompt: ${error}`);
-                    }
+                    const state = SuccessStates.Error;
+                    const msg = error.isTtyError
+                        ? `Couldn't render in current environment: ${error}`
+                        : `Error on prompt: ${error}`;
+
+                    printLog(state, msg);
 
                     main();
                 });
             break;
         case AvailableActions.ViewAllTasks:
-            const allTasks = getTasks();
+            const state = SuccessStates.Default;
+            const msg = `All available tasks: ${allTasks}`;
 
-            console.log(`All available tasks: ${allTasks}`);
+            printLog(state, msg);
 
             main();
             break;
@@ -98,16 +114,20 @@ export const chooseAction = (action) => {
 
                     const chosenTask = getTask(chosenId);
 
-                    console.log(`Chosen task: ${chosenTask}`);
+                    const state = SuccessStates.Default;
+                    const msg = `Chosen task: ${chosenTask}`;
+
+                    printLog(state, msg);
 
                     main();
                 })
                 .catch((error) => {
-                    if (error.isTtyError) {
-                        console.error(`Couldn't render in current environment: ${error}`);
-                    } else {
-                        console.error(`Error on prompt: ${error}`);
-                    }
+                    const state = SuccessStates.Error;
+                    const msg = error.isTtyError
+                        ? `Couldn't render in current environment: ${error}`
+                        : `Error on prompt: ${error}`;
+
+                    printLog(state, msg);
 
                     main();
                 });
@@ -137,19 +157,27 @@ export const chooseAction = (action) => {
 
                     if (checkDetails(title, description)) {
                         updateTask(taskId, title, description);
-                        console.log("Task was updated successfully!");
+
+                        const state = SuccessStates.Success;
+                        const msg = "Task was updated successfully!";
+
+                        printLog(state, msg);
                     } else {
-                        console.log("Title or description of the task are invalid. Try again.");
+                        const state = SuccessStates.Failure;
+                        const msg = "Title or description of the task are invalid. Try again.";
+
+                        printLog(state, msg);
                     }
 
                     main();
                 })
                 .catch((error) => {
-                    if (error.isTtyError) {
-                        console.error(`Couldn't render in current environment: ${error}`);
-                    } else {
-                        console.error(`Error on prompt: ${error}`);
-                    }
+                    const state = SuccessStates.Error;
+                    const msg = error.isTtyError
+                        ? `Couldn't render in current environment: ${error}`
+                        : `Error on prompt: ${error}`;
+
+                    printLog(state, msg);
 
                     main();
                 });
@@ -168,16 +196,21 @@ export const chooseAction = (action) => {
                     const chosenId = taskId[AllInquirerNames.TaskID];
 
                     deleteTask(chosenId);
-                    console.log("Task was deleted successfully!");
+
+                    const state = SuccessStates.Success;
+                    const msg = "Task was deleted successfully!";
+
+                    printLog(state, msg);
 
                     main();
                 })
                 .catch((error) => {
-                    if (error.isTtyError) {
-                        console.error(`Couldn't render in current environment: ${error}`);
-                    } else {
-                        console.error(`Error on prompt: ${error}`);
-                    }
+                    const state = SuccessStates.Error;
+                    const msg = error.isTtyError
+                        ? `Couldn't render in current environment: ${error}`
+                        : `Error on prompt: ${error}`;
+
+                    printLog(state, msg);
 
                     main();
                 });
@@ -196,20 +229,28 @@ export const chooseAction = (action) => {
                     const chosenId = taskId[AllInquirerNames.TaskID];
 
                     if (alreadyMarkedWithStatus(chosenId, Statuses.Done)) {
-                        console.log("Task was already marked as done.");
+                        const state = SuccessStates.Success;
+                        const msg = "Task was already marked as done.";
+
+                        printLog(state, msg);
                     } else {
                         markTaskAsDone(chosenId);
-                        console.log("Marked chosen task as done successfully!");
+
+                        const state = SuccessStates.Success;
+                        const msg = "Marked chosen task as done successfully!";
+
+                        printLog(state, msg);
                     }
 
                     main();
                 })
                 .catch((error) => {
-                    if (error.isTtyError) {
-                        console.error(`Couldn't render in current environment: ${error}`);
-                    } else {
-                        console.error(`Error on prompt: ${error}`);
-                    }
+                    const state = SuccessStates.Error;
+                    const msg = error.isTtyError
+                        ? `Couldn't render in current environment: ${error}`
+                        : `Error on prompt: ${error}`;
+
+                    printLog(state, msg);
 
                     main();
                 });
@@ -228,19 +269,64 @@ export const chooseAction = (action) => {
                     const chosenId = taskId[AllInquirerNames.TaskID];
 
                     if (alreadyMarkedWithStatus(chosenId, Statuses.NotDone)) {
-                        console.log("Task was already marked as undone.");
+                        const state = SuccessStates.Default;
+                        const msg = "Task was already marked as undone.";
+
+                        printLog(state, msg);
                     } else {
                         markTaskAsNotDone(chosenId);
-                        console.log("Marked chosen task as undone successfully!");
+
+                        const state = SuccessStates.Success;
+                        const msg = "Marked chosen task as undone successfully!";
+
+                        printLog(state, msg);
                     }
 
                     main();
+                })
+                .catch((error) => {
+                    const state = SuccessStates.Error;
+                    const msg = error.isTtyError
+                        ? `Couldn't render in current environment: ${error}`
+                        : `Error on prompt: ${error}`;
+
+                    printLog(state, msg);
+
+                    main();
                 });
+        case AvailableActions.ShowAllDone:
+            const allDone = getAllDoneTasks();
+
+            const doneFoundStatus = allDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            const doneTasksMsg =
+                doneFoundStatus === SuccessStates.Success ? `All done tasks: ${allDone}` : `No task is currently done`;
+
+            printLog(doneFoundStatus, doneTasksMsg);
+
+            main();
+            break;
+        case AvailableActions.ShowAllNotDone:
+            const allNotDone = getAllNotDoneTasks();
+
+            const notDoneFoundStatus = allNotDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            const notDoneTasksMsg =
+                notDoneFoundStatus === SuccessStates.Success ? `All not done tasks: ${allNotDone}` : `No task is currently done`;
+
+            printLog(notDoneFoundStatus, notDoneTasksMsg);
+
+            main();
+            break;
         case AvailableActions.Exit:
-            console.log("Bye...");
+            const exitState = SuccessStates.Default;
+            const exitMsg = "Bye...";
+
+            printLog(exitState, exitMsg);
             break;
         default:
-            console.log("An invalid action. Choose one of the requested ones.");
+            const failureState = SuccessStates.Failure;
+            const failureMsg = "An invalid action. Choose one of the requested ones.";
+
+            printLog(failureState, failureMsg);
             main();
     }
 };
@@ -259,11 +345,12 @@ export const main = () => {
             chooseAction(action.action);
         })
         .catch((error) => {
-            if (error.isTtyError) {
-                console.error(`Couldn't render in current environment: ${error}`);
-            } else {
-                console.error(`Error on prompt: ${error}`);
-            }
+            const state = SuccessStates.Error;
+            const errMsg = error.isTtyError
+                ? `Couldn't render in current environment: ${error}`
+                : `Error on prompt: ${error}`;
+
+            printLog(state, errMsg);
         });
 };
 
