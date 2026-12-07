@@ -18,6 +18,10 @@ const checkDetails = (title, description) => {
 const getTasksIds = () => {
     const allTasks = JSON.parse(getTasks());
 
+    if (!allTasks.length) {
+        return [];
+    }
+
     const taskIds = [];
 
     allTasks.forEach((task) => {
