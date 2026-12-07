@@ -45,6 +45,9 @@ const AllInquirerNames = Object.freeze({
 export const chooseAction = (action) => {
     const allTaskIds = getTasksIds();
 
+    const noIdStatus = SuccessStates.Failure;
+    const noIdMsg = "There isn't even one task in the array. Create your first.";
+
     switch (action) {
         case AvailableActions.CreateTask:
             inquirer
@@ -92,6 +95,7 @@ export const chooseAction = (action) => {
             break;
         case AvailableActions.ViewAllTasks:
             const allTasks = getTasks();
+
             const state = SuccessStates.Default;
             const msg = `All available tasks: ${allTasks}`;
 
@@ -100,6 +104,13 @@ export const chooseAction = (action) => {
             main();
             break;
         case AvailableActions.ViewSpecificTask:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             inquirer
                 .prompt([
                     {
@@ -133,6 +144,13 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.UpdateTask:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             inquirer
                 .prompt([
                     {
@@ -183,11 +201,18 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.DeleteTask:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             inquirer
                 .prompt([
                     {
                         type: PromptTypes.Rawlist,
-                        message: "Delect ID of task you want to delete:",
+                        message: "Select ID of task you want to delete:",
                         name: AllInquirerNames.TaskID,
                         choices: allTaskIds,
                     },
@@ -216,6 +241,13 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.MarkAsDone:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             inquirer
                 .prompt([
                     {
@@ -256,6 +288,13 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.MarkAsNotDone:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             inquirer
                 .prompt([
                     {
@@ -295,9 +334,17 @@ export const chooseAction = (action) => {
                     main();
                 });
         case AvailableActions.ShowAllDone:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             const allDone = getAllDoneTasks();
 
-            const doneFoundStatus = allDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            const doneFoundStatus =
+                allDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
             const doneTasksMsg =
                 doneFoundStatus === SuccessStates.Success ? `All done tasks: ${allDone}` : `No task is currently done`;
 
@@ -306,11 +353,21 @@ export const chooseAction = (action) => {
             main();
             break;
         case AvailableActions.ShowAllNotDone:
+            if (!allTaskIds.length) {
+                printLog(noIdStatus, noIdMsg);
+
+                main();
+                return;
+            }
+
             const allNotDone = getAllNotDoneTasks();
 
-            const notDoneFoundStatus = allNotDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            const notDoneFoundStatus =
+                allNotDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
             const notDoneTasksMsg =
-                notDoneFoundStatus === SuccessStates.Success ? `All not done tasks: ${allNotDone}` : `No task is currently done`;
+                notDoneFoundStatus === SuccessStates.Success
+                    ? `All not done tasks: ${allNotDone}`
+                    : `No task is currently done`;
 
             printLog(notDoneFoundStatus, notDoneTasksMsg);
 

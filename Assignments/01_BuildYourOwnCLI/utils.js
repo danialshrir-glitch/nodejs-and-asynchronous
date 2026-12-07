@@ -15,12 +15,20 @@ const checkDetails = (title, description) => {
     return validTitleChars.test(title) && validDescriptionTitle.test(description);
 };
 
-const getTasksIds = () => {
-    const allTasks = JSON.parse(getTasks());
+const getTasksArrayForTasksCreation = (tasks) => {
+    const allTasks = getTasks();
 
-    if (!allTasks.length) {
+    return !allTasks.length ? allTasks : JSON.parse(allTasks);
+}
+
+const getTasksIds = () => {
+    const originalTasksArr = getTasks();
+
+    if (!originalTasksArr.length) {
         return [];
     }
+
+    const allTasks = JSON.parse(originalTasksArr);
 
     const taskIds = [];
 
@@ -55,4 +63,4 @@ const printLog = (state, msg) => {
     }
 };
 
-export { SuccessStates, checkDetails, getTasksIds, alreadyMarkedWithStatus, printLog };
+export { SuccessStates, checkDetails, getTasksArrayForTasksCreation, getTasksIds, alreadyMarkedWithStatus, printLog };

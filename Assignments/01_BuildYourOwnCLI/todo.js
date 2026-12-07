@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
 import { saveTasks, loadTasks } from "./storage.js";
+import { getTasksArrayForTasksCreation } from "./utils.js";
 
 const Statuses = Object.freeze({
     Done: "done",
@@ -14,7 +15,7 @@ const createTask = (title, description) => {
         status: Statuses.NotDone,
     };
 
-    const allTasks = JSON.parse(getTasks());
+    const allTasks = getTasksArrayForTasksCreation();
     allTasks.push(task);
 
     saveTasks(allTasks);
