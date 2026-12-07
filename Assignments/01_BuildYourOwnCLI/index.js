@@ -44,7 +44,6 @@ const AllInquirerNames = Object.freeze({
 
 export const chooseAction = (action) => {
     const allTaskIds = getTasksIds();
-    const allTasks = getTasks();
 
     switch (action) {
         case AvailableActions.CreateTask:
@@ -92,6 +91,7 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.ViewAllTasks:
+            const allTasks = getTasks();
             const state = SuccessStates.Default;
             const msg = `All available tasks: ${allTasks}`;
 
