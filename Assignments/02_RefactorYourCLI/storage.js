@@ -1,20 +1,30 @@
 import fs from "fs";
+import { SuccessStates, printLog } from "./utils.js";
 
 const ENCODING_TYPE = "utf8";
+const TASKS_FILE_NAME = "./tasks.json";
 
 const saveTasks = (tasks) => {
-    const tasksFileName = "./tasks.json";
-
     const tasksData = JSON.stringify(tasks);
 
-    fs.writeFileSync(tasksFileName, tasksData, ENCODING_TYPE);
+    fs.writeFile(TASKS_FILE_NAME, tasksData, ENCODING_TYPE, (err, data) => {
+        if (err) {
+            const errStatus = SuccessStates.Error;
+            const errMsg = `Couldn't edit array: ${err}.`;
+
+            printLog(errStatus, errMsg);
+        }
+
+        const sucStat = SuccessStates.Success;
+        const sucMsg = "Inserted data successfully!";
+
+        printLog(sucStat, sucMsg);
+    });
 };
 
 const loadTasks = () => {
-    const tasksJsonFile = "./tasks.json";
-
     try {
-        const data = String(fs.readFileSync(tasksJsonFile, ENCODING_TYPE));
+        const data = String(fs.readFileSync(TASKS_FILE_NAME, ENCODING_TYPE));
         return data;
     } catch (err) {
         return [];
