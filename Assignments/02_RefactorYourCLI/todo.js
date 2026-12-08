@@ -7,7 +7,7 @@ const Statuses = Object.freeze({
     NotDone: "not done",
 });
 
-const createTask = (title, description) => {
+const createTask = async (title, description) => {
     const task = {
         id: uuidv4(),
         title: title,
@@ -15,24 +15,24 @@ const createTask = (title, description) => {
         status: Statuses.NotDone,
     };
 
-    const allTasks = getTasksArrayForTasksCreation();
+    const allTasks = await getTasksArrayForTasksCreation();
     allTasks.push(task);
 
     saveTasks(allTasks);
 };
 
-const getTasks = () => {
-    return loadTasks();
+const getTasks = async () => {
+    return await loadTasks();
 };
 
-const getTask = (id) => {
-    const allTasks = JSON.parse(getTasks());
+const getTask = async (id) => {
+    const allTasks = JSON.parse(await getTasks());
 
     return JSON.stringify(allTasks.find((task) => String(task.id) === String(id)));
 };
 
-const updateTask = (id, title, description) => {
-    const allTasks = JSON.parse(getTasks());
+const updateTask = async (id, title, description) => {
+    const allTasks = JSON.parse(await getTasks());
 
     const allTasksUpdated = allTasks.map((curTask) => {
         if (String(curTask.id) === String(id)) {
@@ -46,8 +46,8 @@ const updateTask = (id, title, description) => {
     saveTasks(allTasksUpdated);
 };
 
-const deleteTask = (id) => {
-    const allTasks = JSON.parse(getTasks());
+const deleteTask = async (id) => {
+    const allTasks = JSON.parse(await getTasks());
 
     const allTasksUpdated = allTasks.filter((curTask) => {
         return String(curTask.id) !== String(id);
@@ -56,8 +56,8 @@ const deleteTask = (id) => {
     saveTasks(allTasksUpdated);
 };
 
-const markTaskAsDone = (id) => {
-    const allTasks = JSON.parse(getTasks());
+const markTaskAsDone = async (id) => {
+    const allTasks = JSON.parse(await getTasks());
 
     const allTasksUpdated = allTasks.map((curTask) => {
         if (String(curTask.id) === String(id)) {
@@ -70,8 +70,8 @@ const markTaskAsDone = (id) => {
     saveTasks(allTasksUpdated);
 };
 
-const markTaskAsNotDone = (id) => {
-    const allTasks = JSON.parse(getTasks());
+const markTaskAsNotDone = async (id) => {
+    const allTasks = JSON.parse(await getTasks());
 
     const allTasksUpdated = allTasks.map((curTask) => {
         if (String(curTask.id) === String(id)) {
@@ -84,8 +84,8 @@ const markTaskAsNotDone = (id) => {
     saveTasks(allTasksUpdated);
 };
 
-const getAllDoneTasks = () => {
-    const allTasks = JSON.parse(getTasks());
+const getAllDoneTasks = async () => {
+    const allTasks = JSON.parse(await getTasks());
 
     return JSON.stringify(
         allTasks.filter((curTask) => {
@@ -94,8 +94,8 @@ const getAllDoneTasks = () => {
     );
 };
 
-const getAllNotDoneTasks = () => {
-    const allTasks = JSON.parse(getTasks());
+const getAllNotDoneTasks = async () => {
+    const allTasks = JSON.parse(await getTasks());
 
     return JSON.stringify(
         allTasks.filter((curTask) => {

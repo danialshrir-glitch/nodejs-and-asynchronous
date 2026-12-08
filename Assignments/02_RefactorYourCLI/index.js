@@ -42,8 +42,8 @@ const AllInquirerNames = Object.freeze({
     TaskID: "taskId",
 });
 
-export const chooseAction = (action) => {
-    const allTaskIds = getTasksIds();
+export const chooseAction = async (action) => {
+    const allTaskIds = await getTasksIds();
 
     const noIdStatus = SuccessStates.Failure;
     const noIdMsg = "There isn't even one task in the array. Create your first.";
@@ -94,7 +94,7 @@ export const chooseAction = (action) => {
                 });
             break;
         case AvailableActions.ViewAllTasks:
-            const allTasks = getTasks();
+            const allTasks = await getTasks();
 
             const state = SuccessStates.Default;
             const msg = `All available tasks: ${allTasks}`;
@@ -120,10 +120,10 @@ export const chooseAction = (action) => {
                         choices: allTaskIds,
                     },
                 ])
-                .then((taskId) => {
+                .then(async (taskId) => {
                     const chosenId = taskId[AllInquirerNames.TaskID];
 
-                    const chosenTask = getTask(chosenId);
+                    const chosenTask = await getTask(chosenId);
 
                     const state = SuccessStates.Default;
                     const msg = `Chosen task: ${chosenTask}`;
@@ -257,10 +257,10 @@ export const chooseAction = (action) => {
                         choices: allTaskIds,
                     },
                 ])
-                .then((taskId) => {
+                .then(async (taskId) => {
                     const chosenId = taskId[AllInquirerNames.TaskID];
 
-                    if (alreadyMarkedWithStatus(chosenId, Statuses.Done)) {
+                    if (await alreadyMarkedWithStatus(chosenId, Statuses.Done)) {
                         const state = SuccessStates.Success;
                         const msg = "Task was already marked as done.";
 
@@ -304,10 +304,10 @@ export const chooseAction = (action) => {
                         choices: allTaskIds,
                     },
                 ])
-                .then((taskId) => {
+                .then(async (taskId) => {
                     const chosenId = taskId[AllInquirerNames.TaskID];
 
-                    if (alreadyMarkedWithStatus(chosenId, Statuses.NotDone)) {
+                    if (await alreadyMarkedWithStatus(chosenId, Statuses.NotDone)) {
                         const state = SuccessStates.Default;
                         const msg = "Task was already marked as undone.";
 
@@ -341,7 +341,7 @@ export const chooseAction = (action) => {
                 return;
             }
 
-            const allDone = getAllDoneTasks();
+            const allDone = await getAllDoneTasks();
 
             const doneFoundStatus =
                 allDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
@@ -360,7 +360,7 @@ export const chooseAction = (action) => {
                 return;
             }
 
-            const allNotDone = getAllNotDoneTasks();
+            const allNotDone = await getAllNotDoneTasks();
 
             const notDoneFoundStatus =
                 allNotDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;

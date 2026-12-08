@@ -15,14 +15,14 @@ const checkDetails = (title, description) => {
     return validTitleChars.test(title) && validDescriptionTitle.test(description);
 };
 
-const getTasksArrayForTasksCreation = (tasks) => {
-    const allTasks = getTasks();
+const getTasksArrayForTasksCreation = async () => {
+    const allTasks = await getTasks();
 
     return !allTasks.length ? allTasks : JSON.parse(allTasks);
 }
 
-const getTasksIds = () => {
-    const originalTasksArr = getTasks();
+const getTasksIds = async () => {
+    const originalTasksArr = await getTasks();
 
     if (!originalTasksArr.length) {
         return [];
@@ -39,8 +39,8 @@ const getTasksIds = () => {
     return taskIds;
 };
 
-const alreadyMarkedWithStatus = (id, stat) => {
-    const curTask = JSON.parse(getTask(id));
+const alreadyMarkedWithStatus = async (id, stat) => {
+    const curTask = JSON.parse(await getTask(id));
 
     const taskStat = curTask.status;
 
