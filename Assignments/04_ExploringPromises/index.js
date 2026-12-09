@@ -30,8 +30,21 @@ const handlePromises2 = async (promise2) => {
 };
 
 const racePromises = (ms1, ms2) => {
-    // complete this function.
+    const promise1 = delayedResolution(ms1);
+    const promise2 = delayedRejection(ms2);
+
+    const promises = [promise1, promise2];
+
+    Promise.race(promises)
+        .then((faster) => {
+            console.log(faster);
+        })
+        .catch((err) => {
+            console.log(err);
+        });
 };
+
+racePromises(2000, 1000);
 
 const handleMultiplePromises = (promisesArr) => {
     // complete this function.
