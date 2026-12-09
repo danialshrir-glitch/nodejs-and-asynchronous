@@ -1,5 +1,17 @@
+import env from "env-var";
+import dotenv from "dotenv";
+import oneLinerJoke from "one-liner-joke";
+import fs from "fs";
+
+const EnvironmentVariableNames = Object.freeze({
+    JOKE_AMOUNT: "JOKE_AMOUNT",
+    JOKE_CATEGORIES: "JOKE_CATEGORIES",
+});
+
 const getConfig = () => {
-    // Complete this function
+    const result = dotenv.config();
+
+    return result.parsed;
 };
 
 const getJokes = (amount, categories) => {
@@ -11,7 +23,9 @@ const writeJokesToFile = (jokes) => {
 };
 
 const main = async () => {
-    // Execute your functions here
+    const environmentVars = getConfig();
+
+    console.log(environmentVars);
 };
 
 main();
