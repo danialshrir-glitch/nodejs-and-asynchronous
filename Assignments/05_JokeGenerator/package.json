@@ -1,0 +1,15 @@
+{
+  "name": "05_jokegenerator",
+  "version": "1.0.0",
+  "description": "Joke generator package practice",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "env-var": "^8.0.0",
+    "one-liner-joke": "^1.2.2"
+  }
+}
