@@ -14,8 +14,29 @@ const getConfig = () => {
     return environmentVariables.parsed;
 };
 
+const jokeExists = (arr, joke) => {
+    return arr.find((curJoke) => curJoke === joke);
+};
+
 const getJokes = (amount, categories) => {
-    // Complete this function
+    const jokesArr = [];
+
+    while (jokesArr.length < amount) {
+        const randCategory = categories[Math.floor(Math.random() * categories.length)].toString();
+
+        let jokeInArr = true;
+
+        do {
+            const randJoke = oneLinerJoke.getRandomJokeWithTag(randCategory);
+
+            if (!jokeExists(jokesArr, randJoke)) {
+                jokesArr.push(randJoke);
+                jokeInArr = false;
+            }
+        } while (jokeInArr);
+    }
+
+    return jokesArr;
 };
 
 const writeJokesToFile = (jokes) => {
@@ -25,7 +46,12 @@ const writeJokesToFile = (jokes) => {
 const main = async () => {
     const environmentVars = getConfig();
 
-    console.log(environmentVars);
+    const amount = env.get(EnvironmentVariableNames.JOKE_AMOUNT).asString();
+    const categories = env.get(EnvironmentVariableNames.JOKE_CATEGORIES).asArray();
+
+    const allJokes = getJokes(amount, categories);
+
+    console.log(allJokes);
 };
 
 main();
