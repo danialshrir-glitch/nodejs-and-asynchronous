@@ -1,3 +1,9 @@
+const PromiseStatuses = Object.freeze({
+    Pending: "pending",
+    Fulfilled: "fulfilled",
+    Rejected: "rejected",
+});
+
 const delayedResolution = (ms) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => resolve(`Resolved after ${ms} milliseconds`), ms);
@@ -44,10 +50,27 @@ const racePromises = (ms1, ms2) => {
         });
 };
 
-racePromises(2000, 1000);
+const handleMultiplePromises = async (promisesArr) => {
+    const allResolvedRejected = {
+        resolved: 0,
+        rejected: 0,
+    };
 
-const handleMultiplePromises = (promisesArr) => {
-    // complete this function.
+    try {
+        const afterSettling = await Promise.allSettled(promisesArr);
+
+        afterSettling.forEach((result) => {
+            if (result.status === PromiseStatuses.Fulfilled) {
+                allResolvedRejected.resolved++;
+            }
+        });
+
+        allResolvedRejected.rejected = afterSettling.length - allResolvedRejected.resolved;
+
+        return allResolvedRejected;
+    } catch (err) {
+        return allResolvedRejected;
+    }
 };
 
 const handleMultipleResolutions = (promisesArr) => {
