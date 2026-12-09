@@ -9,9 +9,9 @@ const EnvironmentVariableNames = Object.freeze({
 });
 
 const getConfig = () => {
-    const result = dotenv.config();
+    const environmentVariables = dotenv.config();
 
-    return result.parsed;
+    return environmentVariables.parsed;
 };
 
 const getJokes = (amount, categories) => {
