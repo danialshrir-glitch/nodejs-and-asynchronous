@@ -11,11 +11,22 @@ const delayedRejection = (ms) => {
 };
 
 const handlePromises1 = (promise1) => {
-    // complete this function.
+    promise1
+        .then((msg) => {
+            console.log(msg);
+        })
+        .catch((err) => {
+            console.error("ERROR:", err);
+        });
 };
 
 const handlePromises2 = async (promise2) => {
-    // complete this function.
+    try {
+        const msg = await promise2;
+        console.log(msg);
+    } catch (err) {
+        console.error("ERROR:", err);
+    }
 };
 
 const racePromises = (ms1, ms2) => {
