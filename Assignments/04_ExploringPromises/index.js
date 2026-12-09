@@ -73,8 +73,14 @@ const handleMultiplePromises = async (promisesArr) => {
     }
 };
 
-const handleMultipleResolutions = (promisesArr) => {
-    // complete this function.
+const handleMultipleResolutions = async (promisesArr) => {
+    try {
+        await Promise.all(promisesArr);
+
+        return "All promises resolved";
+    } catch (err) {
+        return "ERROR: At least one promise rejected";
+    }
 };
 
 export {
