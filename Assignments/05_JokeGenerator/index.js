@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import oneLinerJoke from "one-liner-joke";
 import fs from "fs";
 
+const JOKES_FILE_NAME = "jokes.txt";
+
 const EnvironmentVariableNames = Object.freeze({
     JOKE_AMOUNT: "JOKE_AMOUNT",
     JOKE_CATEGORIES: "JOKE_CATEGORIES",
@@ -39,8 +41,18 @@ const getJokes = (amount, categories) => {
     return jokesArr;
 };
 
-const writeJokesToFile = (jokes) => {
-    // Complete this function
+const writeJokesToFile = async (jokes) => {
+    const allJokes = jokes.map(({ body }) => body);
+
+    const data = allJokes.join("\n");
+
+    fs.writeFile(JOKES_FILE_NAME, data, (err) => {
+        if (err) {
+            console.error(`ERROR: ${err}`)
+        }
+
+        console.log("Data was saved successfully!");
+    });
 };
 
 const main = async () => {
@@ -51,7 +63,7 @@ const main = async () => {
 
     const allJokes = getJokes(amount, categories);
 
-    console.log(allJokes);
+    writeJokesToFile(allJokes);
 };
 
 main();
