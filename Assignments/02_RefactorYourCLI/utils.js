@@ -51,13 +51,16 @@ const printLog = (state, msg) => {
     switch (state) {
         case SuccessStates.Success:
             console.log(chalk.greenBright(msg));
-            break;
+
+            return;
         case SuccessStates.Failure:
             console.log(chalk.redBright(msg));
-            break;
+
+            return;
         case SuccessStates.Error:
             console.error(chalk.bgRedBright(msg));
-            break;
+
+            return;
         default:
             console.log(chalk.bold(msg));
     }

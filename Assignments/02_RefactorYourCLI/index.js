@@ -14,7 +14,6 @@ import {
 import { SuccessStates, checkDetails, alreadyMarkedWithStatus, getTasksIds, printLog } from "./utils.js";
 
 const EMPTY_ARRAY_STR_LENGTH = 2;
-
 const PromptTypes = Object.freeze({
     Rawlist: "rawlist",
     Input: "input",
@@ -92,7 +91,8 @@ export const chooseAction = async (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.ViewAllTasks:
             const allTasks = await getTasks();
 
@@ -102,12 +102,14 @@ export const chooseAction = async (action) => {
             printLog(state, msg);
 
             main();
-            break;
+
+            return;
         case AvailableActions.ViewSpecificTask:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -142,12 +144,14 @@ export const chooseAction = async (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.UpdateTask:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+                
                 return;
             }
 
@@ -199,12 +203,14 @@ export const chooseAction = async (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.DeleteTask:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -239,12 +245,14 @@ export const chooseAction = async (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.MarkAsDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -286,12 +294,14 @@ export const chooseAction = async (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.MarkAsNotDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -333,11 +343,14 @@ export const chooseAction = async (action) => {
 
                     main();
                 });
+            
+            return;
         case AvailableActions.ShowAllDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -345,18 +358,21 @@ export const chooseAction = async (action) => {
 
             const doneFoundStatus =
                 allDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            
             const doneTasksMsg =
                 doneFoundStatus === SuccessStates.Success ? `All done tasks: ${allDone}` : `No task is currently done`;
 
             printLog(doneFoundStatus, doneTasksMsg);
 
             main();
-            break;
+
+            return;
         case AvailableActions.ShowAllNotDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -372,18 +388,21 @@ export const chooseAction = async (action) => {
             printLog(notDoneFoundStatus, notDoneTasksMsg);
 
             main();
-            break;
+
+            return;
         case AvailableActions.Exit:
             const exitState = SuccessStates.Default;
             const exitMsg = "Bye...";
 
             printLog(exitState, exitMsg);
-            break;
+
+            return;
         default:
             const failureState = SuccessStates.Failure;
             const failureMsg = "An invalid action. Choose one of the requested ones.";
 
             printLog(failureState, failureMsg);
+
             main();
     }
 };

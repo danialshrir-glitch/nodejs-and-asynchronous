@@ -56,7 +56,7 @@ const writeJokesToFile = async (jokes) => {
 };
 
 const main = async () => {
-    const environmentVars = getConfig();
+    getConfig();
 
     const amount = env.get(EnvironmentVariableNames.JOKE_AMOUNT).asString();
     const categories = env.get(EnvironmentVariableNames.JOKE_CATEGORIES).asArray();

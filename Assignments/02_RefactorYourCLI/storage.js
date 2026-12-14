@@ -25,6 +25,7 @@ const saveTasks = (tasks) => {
 const loadTasks = async () => {
     try {
         const data = String(await fs.readFile(TASKS_FILE_NAME, ENCODING_TYPE));
+        
         return data;
     } catch (err) {
         return [];

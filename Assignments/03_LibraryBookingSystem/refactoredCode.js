@@ -1,4 +1,3 @@
-// Here you will write your solution. Good luck!
 const readers = [
     { name: "Viki Ezra", isPremium: true, email: "vikiezra@email.com" },
     { name: "Yossi Levi", isPremium: false, email: "YossiL@email.com" },

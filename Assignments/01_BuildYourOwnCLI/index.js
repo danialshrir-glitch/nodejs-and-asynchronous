@@ -84,6 +84,7 @@ export const chooseAction = (action) => {
                 })
                 .catch((error) => {
                     const state = SuccessStates.Error;
+                    
                     const msg = error.isTtyError
                         ? `Couldn't render in current environment: ${error}`
                         : `Error on prompt: ${error}`;
@@ -92,7 +93,8 @@ export const chooseAction = (action) => {
 
                     main();
                 });
-            break;
+
+            return;
         case AvailableActions.ViewAllTasks:
             const allTasks = getTasks();
 
@@ -102,12 +104,14 @@ export const chooseAction = (action) => {
             printLog(state, msg);
 
             main();
-            break;
+
+            return;
         case AvailableActions.ViewSpecificTask:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -134,6 +138,7 @@ export const chooseAction = (action) => {
                 })
                 .catch((error) => {
                     const state = SuccessStates.Error;
+                    
                     const msg = error.isTtyError
                         ? `Couldn't render in current environment: ${error}`
                         : `Error on prompt: ${error}`;
@@ -142,12 +147,14 @@ export const chooseAction = (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.UpdateTask:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -191,6 +198,7 @@ export const chooseAction = (action) => {
                 })
                 .catch((error) => {
                     const state = SuccessStates.Error;
+
                     const msg = error.isTtyError
                         ? `Couldn't render in current environment: ${error}`
                         : `Error on prompt: ${error}`;
@@ -199,12 +207,14 @@ export const chooseAction = (action) => {
 
                     main();
                 });
-            break;
+
+            return;
         case AvailableActions.DeleteTask:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -231,6 +241,7 @@ export const chooseAction = (action) => {
                 })
                 .catch((error) => {
                     const state = SuccessStates.Error;
+
                     const msg = error.isTtyError
                         ? `Couldn't render in current environment: ${error}`
                         : `Error on prompt: ${error}`;
@@ -239,12 +250,14 @@ export const chooseAction = (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.MarkAsDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -278,6 +291,7 @@ export const chooseAction = (action) => {
                 })
                 .catch((error) => {
                     const state = SuccessStates.Error;
+
                     const msg = error.isTtyError
                         ? `Couldn't render in current environment: ${error}`
                         : `Error on prompt: ${error}`;
@@ -286,12 +300,14 @@ export const chooseAction = (action) => {
 
                     main();
                 });
-            break;
+            
+            return;
         case AvailableActions.MarkAsNotDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -325,6 +341,7 @@ export const chooseAction = (action) => {
                 })
                 .catch((error) => {
                     const state = SuccessStates.Error;
+
                     const msg = error.isTtyError
                         ? `Couldn't render in current environment: ${error}`
                         : `Error on prompt: ${error}`;
@@ -333,11 +350,14 @@ export const chooseAction = (action) => {
 
                     main();
                 });
+            
+            return;
         case AvailableActions.ShowAllDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -345,18 +365,21 @@ export const chooseAction = (action) => {
 
             const doneFoundStatus =
                 allDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            
             const doneTasksMsg =
                 doneFoundStatus === SuccessStates.Success ? `All done tasks: ${allDone}` : `No task is currently done`;
 
             printLog(doneFoundStatus, doneTasksMsg);
 
             main();
-            break;
+
+            return;
         case AvailableActions.ShowAllNotDone:
             if (!allTaskIds.length) {
                 printLog(noIdStatus, noIdMsg);
 
                 main();
+
                 return;
             }
 
@@ -364,6 +387,7 @@ export const chooseAction = (action) => {
 
             const notDoneFoundStatus =
                 allNotDone.length > EMPTY_ARRAY_STR_LENGTH ? SuccessStates.Success : SuccessStates.Failure;
+            
             const notDoneTasksMsg =
                 notDoneFoundStatus === SuccessStates.Success
                     ? `All not done tasks: ${allNotDone}`
@@ -372,18 +396,21 @@ export const chooseAction = (action) => {
             printLog(notDoneFoundStatus, notDoneTasksMsg);
 
             main();
-            break;
+
+            return;
         case AvailableActions.Exit:
             const exitState = SuccessStates.Default;
             const exitMsg = "Bye...";
 
             printLog(exitState, exitMsg);
-            break;
+
+            return;
         default:
             const failureState = SuccessStates.Failure;
             const failureMsg = "An invalid action. Choose one of the requested ones.";
 
             printLog(failureState, failureMsg);
+            
             main();
     }
 };

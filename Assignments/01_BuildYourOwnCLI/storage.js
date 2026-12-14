@@ -15,6 +15,7 @@ const loadTasks = () => {
 
     try {
         const data = String(fs.readFileSync(tasksJsonFile, ENCODING_TYPE));
+        
         return data;
     } catch (err) {
         return [];
