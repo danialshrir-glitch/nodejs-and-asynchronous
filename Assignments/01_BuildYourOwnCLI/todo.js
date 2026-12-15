@@ -1,29 +1,118 @@
+import { v4 as uuidv4 } from "uuid";
+import { saveTasks, loadTasks } from "./storage.js";
+import { getTasksArrayForTasksCreation } from "./utils.js";
+
+const Statuses = Object.freeze({
+    Done: "done",
+    NotDone: "not done",
+});
+
 const createTask = (title, description) => {
-    // Generates a new task with provided title and description.
+    const task = {
+        id: uuidv4(),
+        title: title,
+        description: description,
+        status: Statuses.NotDone,
+    };
+
+    const allTasks = getTasksArrayForTasksCreation();
+    allTasks.push(task);
+
+    saveTasks(allTasks);
 };
 
 const getTasks = () => {
-    // Retrieves an array of all tasks.
+    return loadTasks();
 };
 
 const getTask = (id) => {
-    // Fetches a specific task using its ID.
+    const allTasks = JSON.parse(getTasks());
+
+    return JSON.stringify(allTasks.find((task) => String(task.id) === String(id)));
 };
 
 const updateTask = (id, title, description) => {
-    // Modifies title and description of a specified task.
+    const allTasks = JSON.parse(getTasks());
+
+    const allTasksUpdated = allTasks.map((curTask) => {
+        if (String(curTask.id) === String(id)) {
+            curTask.title = title;
+            curTask.description = description;
+        }
+
+        return curTask;
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
 const deleteTask = (id) => {
-    // Removes the identified task.
+    const allTasks = JSON.parse(getTasks());
+
+    const allTasksUpdated = allTasks.filter((curTask) => {
+        return String(curTask.id) !== String(id);
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
 const markTaskAsDone = (id) => {
-    // Flags a task as done.
+    const allTasks = JSON.parse(getTasks());
+
+    const allTasksUpdated = allTasks.map((curTask) => {
+        if (String(curTask.id) === String(id)) {
+            curTask.status = Statuses.Done;
+        }
+
+        return curTask;
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
 const markTaskAsNotDone = (id) => {
-    // Reverts a task's status to not done.
+    const allTasks = JSON.parse(getTasks());
+
+    const allTasksUpdated = allTasks.map((curTask) => {
+        if (String(curTask.id) === String(id)) {
+            curTask.status = Statuses.NotDone;
+        }
+
+        return curTask;
+    });
+
+    saveTasks(allTasksUpdated);
 };
 
-export { createTask, deleteTask, getTask, getTasks, markTaskAsDone, markTaskAsNotDone, updateTask };
+const getAllDoneTasks = () => {
+    const allTasks = JSON.parse(getTasks());
+
+    return JSON.stringify(
+        allTasks.filter((curTask) => {
+            return curTask.status === Statuses.Done;
+        })
+    );
+};
+
+const getAllNotDoneTasks = () => {
+    const allTasks = JSON.parse(getTasks());
+
+    return JSON.stringify(
+        allTasks.filter((curTask) => {
+            return curTask.status === Statuses.NotDone;
+        })
+    );
+};
+
+export {
+    Statuses,
+    createTask,
+    getTasks,
+    getTask,
+    updateTask,
+    deleteTask,
+    markTaskAsDone,
+    markTaskAsNotDone,
+    getAllDoneTasks,
+    getAllNotDoneTasks,
+};
